@@ -621,21 +621,26 @@ Responsive Navigation
 
 /* Team preview (homepage) */
 .team-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centers an incomplete last row */
   gap: 24px 20px;
   margin-top: 10px;
 }
 
+.team-preview-card {
+  flex: 0 0 calc((100% - 40px) / 3);
+}
+
 @media (max-width: 768px) {
-  .team-preview-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .team-preview-card {
+    flex-basis: calc((100% - 20px) / 2);
   }
 }
 
 @media (max-width: 480px) {
-  .team-preview-grid {
-    grid-template-columns: 1fr;
+  .team-preview-card {
+    flex-basis: 100%;
   }
 }
 
